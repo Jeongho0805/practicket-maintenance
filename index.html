@@ -1,39 +1,127 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>Practicket 서버 점검 중</title>
-    <style>
-        body {
-            font-family: "Helvetica Neue", Arial, sans-serif;
-            background: #fafafa;
-            text-align: center;
-            padding-top: 8%;
-            color: #333;
-        }
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 20px;
-            color: #222;
-        }
-        p {
-            font-size: 1.2em;
-            line-height: 1.6;
-            color: #555;
-        }
-        .brand {
-            margin-top: 40px;
-            font-size: 0.95em;
-            color: #888;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서버 점검 안내 | 프랙티켓</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+@font-face {
+    font-family: 'my-font';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff');
+    font-display: swap;
+}
+:root {
+    --purple: #6b5b9a;
+    --deep: #514897;
+    --lavender: #8470b3;
+    --tint: #f4f2fb;
+    --line: #e2dcf2;
+    --ink: #2d3748;
+    --sub: #6f6787;
+    --faint: #a49dbb;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: var(--ink);
+    font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif;
+    word-break: keep-all;
+}
+h1, p { margin: 0; }
+
+#nav { padding: 10px 20px; }
+#logo { display: inline-flex; align-items: center; gap: 8px; }
+#logo img { width: 32px; height: 32px; display: block; }
+#logo span { font-family: my-font, sans-serif; font-size: 16px; color: #6F5F9E; }
+
+#main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px 64px;
+}
+#content { width: 100%; max-width: 520px; text-align: center; }
+
+#badge {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--deep);
+    font-family: my-font, sans-serif;
+    font-weight: normal;
+    font-size: 26px;
+    line-height: 1.3;
+}
+#desc { font-size: 16px; line-height: 1.7; color: var(--sub); }
+
+#schedule {
+    margin-top: 32px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fbfaff;
+}
+#schedule-label { font-size: 13px; font-weight: 700; color: var(--faint); }
+#schedule-time { margin-top: 6px; font-family: my-font, sans-serif; font-size: 24px; color: var(--purple); }
+#schedule-note { margin-top: 6px; font-size: 13.5px; color: var(--sub); }
+
+#progress { margin: 18px auto 0; width: 160px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+#progress::after {
+    content: '';
+    display: block;
+    width: 40%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--lavender);
+    animation: slide 2.2s ease-in-out infinite;
+}
+@keyframes slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+}
+@media (prefers-reduced-motion: reduce) { #progress::after { animation: none; } }
+
+
+#contact { padding: 0 20px 28px; text-align: center; font-size: 13px; color: var(--faint); }
+#contact a { margin-left: 4px; color: var(--purple); text-decoration: none; font-weight: 600; }
+
+@media (max-width: 640px) {
+    #nav { padding: 5px 5px; }
+    #logo img { width: 28px; height: 28px; }
+    #logo span { font-size: 15px; }
+    #main { align-items: flex-start; padding: 56px 20px 48px; }
+    #badge { font-size: 22px; padding: 10px 22px; }
+    #desc { font-size: 15px; }
+    #schedule { margin-top: 28px; padding: 20px 18px; }
+    #schedule-time { font-size: 21px; }
+}
+</style>
 </head>
 <body>
-<h1>프랙티켓 서버 점검 중입니다</h1>
-<p>
-    현재 <strong>프랙티켓</strong> 서비스 점검이 진행 중입니다.<br>
-    안정적인 서비스 제공을 위해 최선을 다하고 있습니다.<br>
-    잠시 후 다시 접속해 주세요.
-</p>
+<header id="nav">
+    <div id="logo"><img src="data:image/png;base64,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" alt=""><span>프랙티켓</span></div>
+</header>
+<main id="main">
+    <div id="content">
+        <h1 id="badge">서버 점검 안내</h1>
+        <p id="desc">점검하는 동안 사이트를 이용하실 수 없습니다.<br>이용에 불편을 드려 죄송합니다.</p>
+        <div id="schedule">
+            <p id="schedule-label">점검 완료 예정</p>
+            <p id="schedule-time"><time datetime="2026-12-01T22:00">12월 1일 (화) 오후 10시</time></p>
+            <p id="schedule-note">작업 상황에 따라 다소 늦어질 수 있습니다.</p>
+            <div id="progress" aria-hidden="true"></div>
+        </div>
+    </div>
+</main>
+<footer id="contact">문의<a href="mailto:admin.practicket@gmail.com">admin.practicket@gmail.com</a></footer>
 </body>
 </html>
